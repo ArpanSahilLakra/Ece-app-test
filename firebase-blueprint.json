@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student learning profile, preferences, and streak metrics for ECE Saathi",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["Hinglish", "Hindi", "English"],
+          "description": "Preferred teaching language"
+        },
+        "knowledgeLevel": {
+          "type": "string",
+          "enum": ["Absolute Beginner", "Basic", "Exam Ready"],
+          "description": "Self-assessed knowledge level"
+        },
+        "dailyStudyHours": {
+          "type": "integer",
+          "description": "Daily available study hours (1-12)"
+        },
+        "weakSubjects": {
+          "type": "string",
+          "description": "Comma-separated or array of weak subject codes"
+        },
+        "examDateMillis": {
+          "type": "integer",
+          "description": "Target exam date epoch milliseconds (0 if unset)"
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current daily study streak"
+        },
+        "totalStudyMinutes": {
+          "type": "integer",
+          "description": "Total logged study minutes"
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether onboarding is complete"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "knowledgeLevel",
+        "dailyStudyHours",
+        "streakDays",
+        "totalStudyMinutes",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Per-lesson completion, mastery score, and bookmark status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "unitNumber": { "type": "integer" },
+        "lessonId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "masteryScore": { "type": "integer" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "subjectCode",
+        "unitNumber",
+        "lessonId",
+        "completed",
+        "masteryScore",
+        "bookmarked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MistakeEntry": {
+      "title": "MistakeEntry",
+      "description": "Mistake Book and Spaced Repetition entry for incorrectly answered questions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "topic": { "type": "string" },
+        "wrongCount": { "type": "integer" },
+        "reviewIntervalDays": { "type": "integer" },
+        "nextReviewAtMillis": { "type": "integer" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "subjectCode",
+        "topic",
+        "wrongCount",
+        "reviewIntervalDays",
+        "nextReviewAtMillis",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Recorded JUT Exam Simulator attempt with marks and weak topics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "totalMarks": { "type": "integer" },
+        "obtainedMarks": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "weakTopics": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "subjectCode",
+        "examTitle",
+        "totalMarks",
+        "obtainedMarks",
+        "durationSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyPlanDoc": {
+      "title": "StudyPlanDoc",
+      "description": "Personal Study Planner configuration and completed tasks",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planType": { "type": "string", "enum": ["30_DAY", "15_DAY", "7_DAY"] },
+        "dailyHours": { "type": "integer" },
+        "prioritySubject": { "type": "string" },
+        "completedTasks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "planType",
+        "dailyHours",
+        "prioritySubject",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and preferences document"
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson completion and bookmarks"
+    },
+    "/users/{userId}/mistakeBook/{questionId}": {
+      "schema": { "$ref": "#/entities/MistakeEntry" },
+      "description": "Spaced repetition mistake notebook"
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "JUT Exam simulator history"
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanDoc" },
+      "description": "Personal study planner progress"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ECE Saathi",
+  "description": "Your Personal AI Engineering Teacher for JUT ECE Semester 1",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ECE Saathi</string>
+    <string name="college_subtitle">XIPT Namkum • JUT Ranchi • Sem 1 (2026-27)</string>
+    <string name="label_original_book">ORIGINAL BOOK CONTENT</string>
+    <string name="label_ai_explanation">AI-GENERATED EXPLANATION</string>
+    <string name="label_ai_practice">AI-GENERATED PRACTICE</string>
+    <string name="error_network_ai">Unable to reach Guruji AI right now. Check connection or try offline book notes.</string>
+    <string name="auth_optional_banner">Optional Google Sign-In lets you back up your progress, Mistake Book, and exam history across devices.</string>
+</resources>
